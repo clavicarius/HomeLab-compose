@@ -1,0 +1,27 @@
+# Docker Compose stack for the Arcane Docker manager.
+#
+# Documentation : arcane/README.md
+
+services:
+  arcane:
+    image: ghcr.io/getarcaneapp/manager:latest
+    container_name: arcane
+    restart: unless-stopped
+    ports:
+      - "${ARCANE_PORT}:3552"
+    volumes:
+      - ${DOCKER_SOCKET_PATH}:/var/run/docker.sock
+      - ${ARCANE_DATA_PATH}:/app/data
+      - ${ARCANE_PROJECTS_PATH}:/opt/stacks
+    environment:
+      ARCANE_APP_URL: ${ARCANE_APP_URL}
+      ARCANE_ENCRYPTION_KEY: ${ARCANE_ENCRYPTION_KEY}
+      ARCANE_PROJECTS_DIRECTORY: /opt/stacks
+      ARCANE_ANALYTICS_ENABLED: "false"
+      ARCANE_ALLOW_CLI_PASSWORD_RESET: "true"
+    healthcheck:
+      test: ["CMD", "./arcane", "health", "--timeout", "2s"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

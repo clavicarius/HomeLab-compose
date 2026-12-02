@@ -18,6 +18,11 @@ The shared `.env.common` file supplies the homelab domain, timezone, Traefik
 settings, and Docker network name. `PAPERLESS_SCRIPT_PATH` selects the host
 directory mounted for the consume scripts; it defaults to `./scripts`.
 
+When adding HTTPS aliases to `PAPERLESS_HOST_RULE`, also add their origins to
+`PAPERLESS_CSRF_TRUSTED_ORIGINS` as a comma-separated list (scheme and hostname,
+without a path), for example `https://archive.example.com`. This allows login
+and other POST requests through those aliases.
+
 ## Start and maintain
 
 From this directory:

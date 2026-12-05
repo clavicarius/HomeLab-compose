@@ -185,7 +185,7 @@ cp .env.example .env
 ### Branch naming
 
 Pull request branches targeting `main` or `develop` must use one of these lowercase prefixes:
-`feature/`, `enhancement/`, `bugfix/`, `hotfix/`, `release/`, or `chore/`.
+`feature/`, `enhancement/`, `bugfix/`, `hotfix/`, `release/`, `chore/`, or `copilot/` (the latter is reserved for branches created automatically by the Copilot agent).
 After the prefix, use one or more lowercase letters, numbers, dots, underscores, or hyphens.
 
 ```text

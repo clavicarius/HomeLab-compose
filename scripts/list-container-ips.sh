@@ -23,24 +23,29 @@
 
 set -euo pipefail
 
-#
-# Load .env if present
-#
-if [ -f ".env.common" ]; then
-    set -a
-    . ./.env.common
-    set +a
-fi
+load_network_name() {
+    local file="$1"
+    local line value
 
+    [ -f "${file}" ] || return 0
 
-#
-# Load .env if present
-#
-if [ -f ".env" ]; then
-    set -a
-    . ./.env
-    set +a
-fi
+    while IFS= read -r line || [ -n "${line}" ]; do
+        if [[ "${line}" =~ ^[[:space:]]*NETWORK_NAME[[:space:]]*=(.*)$ ]]; then
+            value="${BASH_REMATCH[1]}"
+            value="${value#"${value%%[![:space:]]*}"}"
+            value="${value%"${value##*[![:space:]]}"}"
+            if [[ "${value}" == \"*\" && "${#value}" -ge 2 ]]; then
+                value="${value:1:${#value}-2}"
+            elif [[ "${value}" == \'*\' && "${#value}" -ge 2 ]]; then
+                value="${value:1:${#value}-2}"
+            fi
+            NETWORK_NAME="${value}"
+        fi
+    done < "${file}"
+}
+
+load_network_name ".env.common"
+load_network_name ".env"
 
 
 #

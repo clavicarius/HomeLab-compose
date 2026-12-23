@@ -78,5 +78,34 @@ class BuildHostRuleTests(unittest.TestCase):
             "Host(`php56.homelab.internal`) || Host(`legacy-php.homelab.internal`)",
         )
 
+    def test_environment_examples_generate_rules_for_routed_stacks(self):
+        repository = Path(__file__).resolve().parents[1]
+        stack_rules = {
+            "adguard": ("ADGUARD_HOST_RULE",),
+            "dashboard": ("DASHBOARD_HOST_RULE",),
+            "forgejo": ("FORGEJO_HOST_RULE",),
+            "gitea": ("GITEA_HOST_RULE",),
+            "paperless": ("PAPERLESS_HOST_RULE",),
+            "portainer": ("PORTAINER_HOST_RULE",),
+            "poly-php": (
+                "PHP56_HOST_RULE",
+                "PHP74_HOST_RULE",
+                "PHP85_HOST_RULE",
+                "PHPMYADMIN_HOST_RULE",
+            ),
+            "traefik": ("TRAEFIK_HOST_RULE",),
+            "wordpress": ("WORDPRESS_HOST_RULE",),
+        }
+
+        for stack, expected_rules in stack_rules.items():
+            with self.subTest(stack=stack):
+                environment = {}
+                env_file = repository / stack / ".env.example"
+                add_host_rules(["--env-file", str(env_file)], environment, stack)
+                for rule_name in expected_rules:
+                    self.assertTrue(environment[rule_name])
+                    self.assertIn("Host(", environment[rule_name])
+
+
 if __name__ == "__main__":
     unittest.main()

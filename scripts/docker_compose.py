@@ -17,6 +17,7 @@ _STACK_RULES = {
     "gitea": "GITEA_HOST_RULE",
     "paperless": "PAPERLESS_HOST_RULE",
     "portainer": "PORTAINER_HOST_RULE",
+    "wordpress": "WORDPRESS_HOST_RULE",
 }
 
 
@@ -92,6 +93,7 @@ def add_host_rules(arguments, environment, stack_name=""):
             "GITEA_HOST",
             "PAPERLESS_HOST",
             "PORTAINER_HOST",
+            "WORDPRESS_HOST",
         ),
         "TRAEFIK_HOSTS": ("TRAEFIK_HOST",),
     }

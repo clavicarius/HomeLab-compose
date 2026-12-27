@@ -19,6 +19,11 @@ Arcane, and replace `ARCANE_ENCRYPTION_KEY` with a unique random key before
 starting the service. For example, generate a key with
 `openssl rand -base64 32`.
 
+The default app URL uses the Traefik hostname
+`https://arcane.${HOMELAB_DOMAIN}`. Ensure that hostname resolves to Traefik,
+and keep `ARCANE_IP` within the configured `SUBNET` without colliding with
+another service.
+
 ## Start
 
 ```bash
